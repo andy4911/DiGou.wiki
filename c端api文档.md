@@ -125,8 +125,8 @@
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功、102-错误 |
-| bName | 商家名 | string |   |
 | pageIndex | 页号 | 当前返回页号 |
+| bName | 商家名 | string |   |
 | portraitURL | 商家图片url | string |  |
 | productArray | 商家商品集合 | array\<Product\> | Product集合 |
 
@@ -144,14 +144,20 @@
   code: 101
   data: {
     pageindex: 0,
-    barray: [
+    bname: "Apple", 
+    portraitURL: "https://www.adsa.com/picture",
+    productArray: [
               {
-                bid: 12433,
-                bName: "老四川"
+                productID: 12433,
+                productName: "macBook pro"
+                price: 13000, 
+                portraitURL: "https://www.asda.com/picture"
               }, 
               {
-                bid: 3455,
-                bName: "小四川"
+                productID: 3433,
+                productName: "macBook air"
+                price: 12000, 
+                portraitURL: "https://www.asda.com/picture"
               }, 
               ...
             ]

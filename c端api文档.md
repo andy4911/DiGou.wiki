@@ -57,11 +57,13 @@
                        productid: 123,
                        productname: "棒棒糖",
                        price: "2.4",
+                       portraitURL: "http://www.sds/p"
                     }, 
                     {
                        productid: 13,
                        productname: "甜甜圈",
                        price: "5.5",
+                       portraitURL: "http://www.sds/p"
                     }, 
                     ...
                   ]
@@ -100,11 +102,13 @@
     barray: [
               {
                 bid: 12433,
-                bName: "老四川"
+                bName: "老四川",
+                portraitURL: "http://www.sds/p"
               }, 
               {
                 bid: 3455,
-                bName: "小四川"
+                bName: "小四川",
+                portraitURL: "http://www.sds/p"
               }, 
               ...
             ]

@@ -34,7 +34,7 @@
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功、102-错误 |
 | pageIndex | 页号 | 当前返回页号 |
-| productArray | 商品集合 | array<Product> | Product集合 |
+| productArray | 商品集合 | array\<Product\> | Product集合 |
 
 Product
 
@@ -48,7 +48,19 @@ Product
 {
   code: 101
   data: {
-    nickname: "小猪佩奇"
+    pageindex: 0,
+    productarray: [
+                    {
+                       productid: 123
+                       productname: "棒棒糖"
+                       price: "2.4"
+                    }, 
+                    {
+                       productid: 13
+                       productname: "甜甜圈"
+                       price: "5.5"
+                    }, 
+                  ]
   }
 }
 ```

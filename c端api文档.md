@@ -62,6 +62,7 @@
                        productname: "甜甜圈",
                        price: "5.5",
                     }, 
+                    ...
                   ]
   }
 }
@@ -95,15 +96,16 @@
   data: {
     pageindex: 0,
     barray: [
-                    {
-                       bid: 12433,
-                       bName: "老四川"
-                    }, 
-                    {
-                       bid: 3455,
-                       bName: "小四川"
-                    }, 
-                  ]
+              {
+                bid: 12433,
+                bName: "老四川"
+              }, 
+              {
+                bid: 3455,
+                bName: "小四川"
+              }, 
+              ...
+            ]
   }
 }
 ```

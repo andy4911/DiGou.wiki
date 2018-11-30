@@ -44,6 +44,8 @@
 | :-----: | :-----: | :----: | :----: | 
 | productID | 商品id | int |  |
 | productName | 商品名 | string |  |
+| bID | 商家ID | int |  |
+| count | 商品库存 | int |  |
 | price | 价格 | string |  |
 | portraitURL | 商品图片url | string |  |
 
@@ -57,12 +59,16 @@
                        productid: 123,
                        productname: "棒棒糖",
                        price: "2.4",
+                       bid: 13232,
+                       count: 100,
                        portraitURL: "http://www.sds/p"
                     }, 
                     {
                        productid: 13,
                        productname: "甜甜圈",
                        price: "5.5",
+                       bid: 1232,
+                       count: 90,
                        portraitURL: "http://www.sds/p"
                     }, 
                     ...
@@ -134,14 +140,69 @@
 | portraitURL | 商家图片url | string |  |
 | productArray | 商家商品集合 | array\<Product\> | Product集合 |
 
-* Product
+```
+{
+  code: 101
+  data: {
+    pageindex: 0,
+    bname: "Apple", 
+    portraitURL: "https://www.adsa.com/picture",
+    productArray: [
+              {
+                productID: 12433,
+                productName: "macBook pro"
+                price: 13000, 
+                bid: 1232,
+                count: 90,
+                portraitURL: "https://www.asda.com/picture"
+              }, 
+              {
+                productID: 3433,
+                productName: "macBook air"
+                price: 12000,    
+                bid: 1232,
+                count: 90,
+                portraitURL: "https://www.asda.com/picture"
+              }, 
+              ...
+            ]
+  }
+}
+```
 
+
+## 加入购物车
+### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| productID | 商品id | int |  |
-| productName | 商品名 | string |  |
-| price | 价格 | string |  |
-| portraitURL | 商品图片url | string |  |
+| userID | 账户ID | int | 必填 |
+| productID | 商品id | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-已加入购物车、103-购物车已满、104-网络错误|
+
+```
+{
+  code: 101,
+}
+```
+
+
+## 查看购物车
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| userID | 用户id | 必填 |
+| pageSize | 页长度 | int | 默认20 |
+| pageIndex | 请求页号 | int | 默认0 |
+
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-错误 |
+| pageIndex | 页号 | 当前返回页号 |
+| productArray | 购物车内商品集合 | array\<Product\> | Product集合 |
 
 ```
 {
@@ -155,12 +216,16 @@
                 productID: 12433,
                 productName: "macBook pro"
                 price: 13000, 
+                bid: 1232,
+                count: 90,
                 portraitURL: "https://www.asda.com/picture"
               }, 
               {
                 productID: 3433,
                 productName: "macBook air"
                 price: 12000, 
+                bid: 1232,
+                count: 90,
                 portraitURL: "https://www.asda.com/picture"
               }, 
               ...

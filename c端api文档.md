@@ -45,6 +45,7 @@
 | productID | 商品id | int |  |
 | productName | 商品名 | string |  |
 | price | 价格 | string |  |
+| portraitURL | 商品图片url | string |  |
 
 ```
 {
@@ -72,7 +73,7 @@
 ### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| bName | 商家id | 必填 |
+| bName | 商家名(部分) | 必填 |
 | pageSize | 页长度 | int | 默认20 |
 | pageIndex | 请求页号 | int | 默认0 |
 
@@ -89,6 +90,54 @@
 | :-----: | :-----: | :----: | :----: | 
 | bID | 商家id | int |  |
 | bName | 商家名 | string |  |
+| portraitURL | 商家图片url | string |  |
+
+```
+{
+  code: 101
+  data: {
+    pageindex: 0,
+    barray: [
+              {
+                bid: 12433,
+                bName: "老四川"
+              }, 
+              {
+                bid: 3455,
+                bName: "小四川"
+              }, 
+              ...
+            ]
+  }
+}
+```
+
+
+## 商家详情
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| bID | 商家id | 必填 |
+| pageSize | 页长度 | int | 默认20 |
+| pageIndex | 请求页号 | int | 默认0 |
+
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-错误 |
+| bName | 商家名 | string |   |
+| pageIndex | 页号 | 当前返回页号 |
+| portraitURL | 商家图片url | string |  |
+| productArray | 商家商品集合 | array\<Product\> | Product集合 |
+
+* Product
+
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| productID | 商品id | int |  |
+| productName | 商品名 | string |  |
+| price | 价格 | string |  |
+| portraitURL | 商品图片url | string |  |
 
 ```
 {

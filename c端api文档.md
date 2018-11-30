@@ -15,7 +15,7 @@
 
 ```
 {
-  code: 101
+  code: 101,
   data: {
     nickname: "小猪佩奇"
   }
@@ -51,14 +51,14 @@ Product
     pageindex: 0,
     productarray: [
                     {
-                       productid: 123
-                       productname: "棒棒糖"
-                       price: "2.4"
+                       productid: 123,
+                       productname: "棒棒糖",
+                       price: "2.4",
                     }, 
                     {
-                       productid: 13
-                       productname: "甜甜圈"
-                       price: "5.5"
+                       productid: 13,
+                       productname: "甜甜圈",
+                       price: "5.5",
                     }, 
                   ]
   }

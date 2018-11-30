@@ -9,10 +9,39 @@
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功、102-账户名错误、103-密码错误、104-账户已登录 |
-| userid | 用户id | int | 用户唯一标识 |
+| userID | 用户id | int | 用户唯一标识 |
 | cookie |  | string | 暂无过期 |
-| nickname | 昵称 | string | 长度限制？ |
+| nickName | 昵称 | string | 长度限制？ |
 
+```
+{
+  code: 101
+  data: {
+    nickname: "小猪佩奇"
+  }
+}
+```
+## 查询商品
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| productName | 商品名（部分） | string | 必填 |
+| pageSize | 页长度 | int | 默认20 |
+| pageIndex | 请求页号 | int | 默认0 |
+
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102- |
+| pageIndex | 页号 | 当前返回页号 |
+| productArray | 商品集合 | array<product> |  |
+
+Product
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| productID | 商品id | int |  |
+| productName | 商品名 | string |  |
+| price | 价格 | string |  |
 ```
 {
   code: 101

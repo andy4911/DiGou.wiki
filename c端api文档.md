@@ -21,6 +21,8 @@
   }
 }
 ```
+
+
 ## 查询商品
 ### Param
 | 参数 | 说明 | 类型 | 注 |
@@ -36,7 +38,7 @@
 | pageIndex | 页号 | 当前返回页号 |
 | productArray | 商品集合 | array\<Product\> | Product集合 |
 
-Product
+* Product
 
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
@@ -59,6 +61,47 @@ Product
                        productid: 13,
                        productname: "甜甜圈",
                        price: "5.5",
+                    }, 
+                  ]
+  }
+}
+```
+
+## 查询商家
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| bName | 商家id | 必填 |
+| pageSize | 页长度 | int | 默认20 |
+| pageIndex | 请求页号 | int | 默认0 |
+
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-错误 |
+| pageIndex | 页号 | 当前返回页号 |
+| bArray | 商品集合 | array\<Business\> | Business集合 |
+
+* Business
+
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| bID | 商家id | int |  |
+| bName | 商家名 | string |  |
+
+```
+{
+  code: 101
+  data: {
+    pageindex: 0,
+    barray: [
+                    {
+                       bid: 12433,
+                       bName: "老四川"
+                    }, 
+                    {
+                       bid: 3455,
+                       bName: "小四川"
                     }, 
                   ]
   }

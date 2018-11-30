@@ -37,11 +37,13 @@
 | productArray | 商品集合 | array<product> |  |
 
 Product
+
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
 | productID | 商品id | int |  |
 | productName | 商品名 | string |  |
 | price | 价格 | string |  |
+
 ```
 {
   code: 101

@@ -32,9 +32,9 @@
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102- |
+| code | 状态码 | int | 101-成功、102-错误 |
 | pageIndex | 页号 | 当前返回页号 |
-| productArray | 商品集合 | array<product> |  |
+| productArray | 商品集合 | array<Product> | Product集合 |
 
 Product
 

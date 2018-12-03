@@ -3,13 +3,13 @@
 ### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| username | 账户名 | string | 必填 |
+| cname | 账户名 | string | 必填 |
 | password | 账户密码 | string | 必填 |
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功、102-账户名错误、103-密码错误、104-账户已登录 |
-| userID | 用户id | int | 用户唯一标识 |
+| cID | 用户id | int | 用户唯一标识 |
 | cookie |  | string | 暂无过期 |
 | nickName | 昵称 | string | 长度限制？ |
 
@@ -27,7 +27,7 @@
 ### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| productName | 商品名（部分） | string | 必填 |
+| pName | 商品名（部分） | string | 必填 |
 | pageSize | 页长度 | int | 默认20 |
 | pageIndex | 请求页号 | int | 默认0 |
 
@@ -36,14 +36,14 @@
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功、102-错误 |
 | pageIndex | 页号 | 当前返回页号 |
-| productArray | 商品集合 | array\<Product\> | Product集合 |
+| pArray | 商品集合 | array\<Product\> | Product集合 |
 
 * Product
 
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| productID | 商品id | int |  |
-| productName | 商品名 | string |  |
+| pID | 商品id | int |  |
+| pName | 商品名 | string |  |
 | bID | 商家ID | int |  |
 | count | 商品库存 | int |  |
 | price | 价格 | string |  |
@@ -54,18 +54,18 @@
   code: 101
   data: {
     pageindex: 0,
-    productarray: [
+    parray: [
                     {
-                       productid: 123,
-                       productname: "棒棒糖",
+                       pid: 123,
+                       pname: "棒棒糖",
                        price: "2.4",
                        bid: 13232,
                        count: 100,
                        portraitURL: "http://www.sds/p"
                     }, 
                     {
-                       productid: 13,
-                       productname: "甜甜圈",
+                       pid: 13,
+                       pname: "甜甜圈",
                        price: "5.5",
                        bid: 1232,
                        count: 90,
@@ -138,7 +138,7 @@
 | pageIndex | 页号 | 当前返回页号 |
 | bName | 商家名 | string |   |
 | portraitURL | 商家图片url | string |  |
-| productArray | 商家商品集合 | array\<Product\> | Product集合 |
+| pArray | 商家商品集合 | array\<Product\> | Product集合 |
 
 ```
 {
@@ -147,18 +147,18 @@
     pageindex: 0,
     bname: "Apple", 
     portraitURL: "https://www.adsa.com/picture",
-    productArray: [
+    pArray: [
               {
-                productID: 12433,
-                productName: "macBook pro"
+                pID: 12433,
+                pName: "macBook pro"
                 price: 13000, 
                 bid: 1232,
                 count: 90,
                 portraitURL: "https://www.asda.com/picture"
               }, 
               {
-                productID: 3433,
-                productName: "macBook air"
+                pID: 3433,
+                pName: "macBook air"
                 price: 12000,    
                 bid: 1232,
                 count: 90,
@@ -175,8 +175,8 @@
 ### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| userID | 账户ID | int | 必填 |
-| productID | 商品id | int | 必填 |
+| cID | 账户ID | int | 必填 |
+| pID | 商品id | int | 必填 |
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
@@ -193,7 +193,7 @@
 ### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| userID | 用户id | 必填 |
+| cID | 用户id | 必填 |
 | pageSize | 页长度 | int | 默认20 |
 | pageIndex | 请求页号 | int | 默认0 |
 
@@ -202,7 +202,7 @@
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功、102-错误 |
 | pageIndex | 页号 | 当前返回页号 |
-| productArray | 购物车内商品集合 | array\<Product\> | Product集合 |
+| pArray | 购物车内商品集合 | array\<Product\> | Product集合 |
 
 ```
 {
@@ -211,23 +211,94 @@
     pageindex: 0,
     bname: "Apple", 
     portraitURL: "https://www.adsa.com/picture",
-    productArray: [
+    pArray: [
               {
-                productID: 12433,
-                productName: "macBook pro"
+                pID: 12433,
+                pName: "macBook pro"
                 price: 13000, 
                 bid: 1232,
                 count: 90,
                 portraitURL: "https://www.asda.com/picture"
               }, 
               {
-                productID: 3433,
-                productName: "macBook air"
+                pID: 3433,
+                pName: "macBook air"
                 price: 12000, 
                 bid: 1232,
                 count: 90,
                 portraitURL: "https://www.asda.com/picture"
               }, 
+              ...
+            ]
+  }
+}
+```
+
+
+## 下单
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | 用户id | int | 必填 |
+| pID | 购买商品id | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-无库存|
+| orderID | 订单id | int |  |
+
+```
+{
+  code: 101,
+  data: {
+    orderid: 123213
+  }
+}
+```
+
+
+
+## 查询我的订单
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | 用户id | 必填 |
+| pageSize | 页长度 | int | 默认20 |
+| pageIndex | 请求页号 | int | 默认0 |
+
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-错误 |
+| pageIndex | 页号 | 当前返回页号 |
+| orderArray | 商家商品集合 | array\<Order\> | Order集合 |
+
+* Order
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| orderID | 订单ID | int | |
+| bID | 商家ID |  |
+| timeStamp | 下单时间时间戳| int | 10位、精确到秒 |
+| status | 订单状态 | int | 201-未支付、201-服务中、203-已完成 |
+```
+{
+  code: 101
+  data: {
+    pageindex: 0,
+    cid: 23233211, 
+    orderarray: [
+              {
+                orderID: 124390903,
+                pName: "微软"
+                timestamp: 1300037372, 
+                status: 201,
+              }, 
+              {
+                orderID: 237328378,
+                pName: "谷歌"
+                timestamp: 134337372, 
+                status: 201,
+              },
               ...
             ]
   }

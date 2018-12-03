@@ -274,6 +274,7 @@
 | orderArray | 商家商品集合 | array\<Order\> | Order集合 |
 
 * Order
+
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
 | orderID | 订单ID | int | |

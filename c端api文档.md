@@ -3,7 +3,7 @@
 ### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| cname | 账户名 | string | 必填 |
+| username | 账户名 | string | 必填 |
 | password | 账户密码 | string | 必填 |
 ### Response
 | 参数 | 说明 | 类型 | 注 |

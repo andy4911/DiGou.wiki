@@ -13,7 +13,7 @@ api/c/logup
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-用户名已存在、105-用户名密码格式错误 |
+| code | 状态码 | int | 101-成功、102-用户名已存在、105-用户名密码格式错误、106-数据库错误 |
 | userID | 用户id | int | 用户唯一标识 |
 | cookie |  | string | 暂无过期 |
 
@@ -78,9 +78,11 @@ api/c/login
 | :-----: | :-----: | :----: | :----: | 
 | pID | 商品id | int |  |
 | pName | 商品名 | string |  |
-| bID | 商家ID | int |  |
+| sID | 商铺ID | int |  |
+| sName | 商铺名 | string |  |
+| description | 商品描述 | string |  |
 | count | 商品库存 | int |  |
-| price | 价格 | string |  |
+| price | 价格 | float | 两位小数 |
 | portraitURL | 商品图片url | string |  |
 
 ```
@@ -92,16 +94,20 @@ api/c/login
                     {
                        pid: 123,
                        pname: "棒棒糖",
-                       price: "2.4",
-                       bid: 13232,
+                       price: 2.42,
+                       sID: 13232,
+                       sName: "一号店",
+                       description: "这是一个棒棒糖".
                        count: 100,
                        portraitURL: "http://www.sds/p"
                     }, 
                     {
                        pid: 13,
                        pname: "甜甜圈",
-                       price: "5.5",
-                       bid: 1232,
+                       price: 5.50,
+                       sID: 1232,
+                       sName: "二号店"
+                       description: "ajdhsajkdhsa".
                        count: 90,
                        portraitURL: "http://www.sds/p"
                     }, 

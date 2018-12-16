@@ -56,6 +56,8 @@ api/c/login
 
 
 ## 查询商品
+### api
+api/c/searchproducts
 ### 进度
 已完成
 ### Param

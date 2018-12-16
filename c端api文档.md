@@ -42,16 +42,16 @@ api/c/login
 | code | 状态码 | int | 101-成功、102-账户名错误、103-密码错误、104-账户已登录、105-用户名密码格式错误 |
 | userID | 用户id | int | 用户唯一标识 |
 | cookie |  | string | 暂无过期 |
-| nickName | 昵称 | string | 可能为空 |
-| portraitURL | 头像url | string | 可能为空 |
+| nickName | 昵称 | string |  |
+| portraitURL | 头像url | string |  |
 
 ```
 {
   code: 101,
   data: {
     userID: 1,
-    nickname: null
-    portraitURL: null
+    nickname: "lalala"
+    portraitURL: "http://ssss.com"
   }
 }
 ```

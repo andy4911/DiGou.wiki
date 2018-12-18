@@ -142,6 +142,76 @@ api/c/searchproducts
 }
 ```
 
+
+## 加入购物车
+### api
+api/c/addToCart
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | 账户ID | int | 必填 |
+| pID | 商品id | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-不能重复加入、103-cookie验证失败、105-数据库错误|
+
+```
+{
+  code: 101,
+}
+```
+
+
+## 查看购物车
+### api
+api/c/lookupCart
+### 进度
+开发中
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | 用户id | 必填 |
+
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-错误、103-cookie验证失败 |
+| pArray | 购物车内商品集合 | array\<Product\> | Product集合 |
+
+```
+{
+  code: 101
+  data: {
+    pageindex: 0,
+    bname: "Apple", 
+    portraitURL: "https://www.adsa.com/picture",
+    pArray: [
+              {
+                pID: 12433,
+                pName: "macBook pro"
+                price: 13000, 
+                bid: 1232,
+                count: 90,
+                portraitURL: "https://www.asda.com/picture"
+              }, 
+              {
+                pID: 3433,
+                pName: "macBook air"
+                price: 12000, 
+                bid: 1232,
+                count: 90,
+                portraitURL: "https://www.asda.com/picture"
+              }, 
+              ...
+            ]
+  }
+}
+```
+
+
 ## 查询商家
 ### Param
 | 参数 | 说明 | 类型 | 注 |
@@ -225,70 +295,6 @@ api/c/searchproducts
                 pID: 3433,
                 pName: "macBook air"
                 price: 12000,    
-                bid: 1232,
-                count: 90,
-                portraitURL: "https://www.asda.com/picture"
-              }, 
-              ...
-            ]
-  }
-}
-```
-
-
-## 加入购物车
-### Param
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| cID | 账户ID | int | 必填 |
-| pID | 商品id | int | 必填 |
-### Response
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-已加入购物车、103-cookie验证失败、104-购物车已满、105-网络错误|
-
-```
-{
-  code: 101,
-}
-```
-
-
-## 查看购物车
-### Param
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| cID | 用户id | 必填 |
-| pageSize | 页长度 | int | 默认20 |
-| pageIndex | 请求页号 | int | 默认0 |
-
-### Response
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-错误、103-cookie验证失败 |
-| pageIndex | 页号 | 当前返回页号 |
-| pArray | 购物车内商品集合 | array\<Product\> | Product集合 |
-
-```
-{
-  code: 101
-  data: {
-    pageindex: 0,
-    bname: "Apple", 
-    portraitURL: "https://www.adsa.com/picture",
-    pArray: [
-              {
-                pID: 12433,
-                pName: "macBook pro"
-                price: 13000, 
-                bid: 1232,
-                count: 90,
-                portraitURL: "https://www.asda.com/picture"
-              }, 
-              {
-                pID: 3433,
-                pName: "macBook air"
-                price: 12000, 
                 bid: 1232,
                 count: 90,
                 portraitURL: "https://www.asda.com/picture"

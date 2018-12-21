@@ -179,7 +179,7 @@ api/c/lookupCart
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功、102-错误、103-cookie验证失败 |
-| pArray | 购物车内商品集合 | array\<Product\> | Product集合 |
+| pArray | 购物车内商品集合 | array\<Product\> | Product集合，详情看查询商品接口 |
 
 ```
 {
@@ -189,21 +189,75 @@ api/c/lookupCart
     bname: "Apple", 
     portraitURL: "https://www.adsa.com/picture",
     pArray: [
+               {...}, 
+                ...
+            ]
+  }
+}
+```
+
+## 下单
+### api
+api/c/makeOrder
+### 开发进度
+开发中
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | C端用户ID | int | 必填 |
+| pID | 商品ID | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-商品不存在、105-商品无库存、106-数据库错误 |
+| orderID | 订单ID | int | 订单唯一标识 |
+
+```
+{
+  code: 101,
+  data: {
+    order: 1
+  }
+}
+```
+
+## 我的订单
+### api
+api/c/lookupOrder
+### 开发进度
+开发中
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | c端用户ID | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、102-商品不存在、105-商品无库存、106-数据库错误 |
+| orderArr | 订单ID | int | 订单唯一标识 |
+
+
+* Order
+
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| orderID | 订单ID | int | |
+| bID | 商家ID | int | |
+| timeStamp | 下单时间时间戳 | int | 13位 |
+| status | 订单状态 | int | 目前只有101-已完成 /** 201-未支付、201-服务中、203-已完成、103-cookie验证失败 **/ |
+
+```
+{
+  code: 101
+  data: {
+    pageindex: 0,
+    cid: 23233211, 
+    orderarray: [
               {
-                pID: 12433,
-                pName: "macBook pro"
-                price: 13000, 
-                bid: 1232,
-                count: 90,
-                portraitURL: "https://www.asda.com/picture"
-              }, 
-              {
-                pID: 3433,
-                pName: "macBook air"
-                price: 12000, 
-                bid: 1232,
-                count: 90,
-                portraitURL: "https://www.asda.com/picture"
+                orderID: 124390903,
+                sName: "微软"
+                timestamp: 1300037372, 
+                status: 201,
               }, 
               ...
             ]
@@ -299,79 +353,6 @@ api/c/lookupCart
                 count: 90,
                 portraitURL: "https://www.asda.com/picture"
               }, 
-              ...
-            ]
-  }
-}
-```
-
-
-## 下单
-### Param
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| cID | 用户id | int | 必填 |
-| pID | 购买商品id | int | 必填 |
-### Response
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-无库存、103-cookie验证失败 |
-| orderID | 订单id | int |  |
-
-```
-{
-  code: 101,
-  data: {
-    orderid: 123213
-  }
-}
-```
-
-
-
-## 查询我的订单
-### Param
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| cID | 用户id | 必填 |
-| pageSize | 页长度 | int | 默认20 |
-| pageIndex | 请求页号 | int | 默认0 |
-
-### Response
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-错误 |
-| pageIndex | 页号 | 当前返回页号 |
-| orderArray | 商家商品集合 | array\<Order\> | Order集合 |
-
-* Order
-
-| 参数 | 说明 | 类型 | 注 |
-| :-----: | :-----: | :----: | :----: | 
-| orderID | 订单ID | int | |
-| bID | 商家ID | int | |
-| timeStamp | 下单时间时间戳 | int | 10位、精确到秒 |
-| status | 订单状态 | int | 201-未支付、201-服务中、203-已完成、103-cookie验证失败 |
-
-```
-{
-  code: 101
-  data: {
-    pageindex: 0,
-    cid: 23233211, 
-    orderarray: [
-              {
-                orderID: 124390903,
-                pName: "微软"
-                timestamp: 1300037372, 
-                status: 201,
-              }, 
-              {
-                orderID: 237328378,
-                pName: "谷歌"
-                timestamp: 134337372, 
-                status: 201,
-              },
               ...
             ]
   }

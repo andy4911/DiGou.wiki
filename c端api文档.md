@@ -233,18 +233,19 @@ api/c/lookupOrder
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-商品不存在、105-商品无库存、106-数据库错误 |
+| code | 状态码 | int | 101-成功  |
 | orderArr | 订单ID | int | 订单唯一标识 |
-
 
 * Order
 
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
 | orderID | 订单ID | int | |
-| bID | 商家ID | int | |
+|   cID    |  用户ID   |  int   |   |
+|   pID   |  商品ID   |   int   |    |
 | timeStamp | 下单时间时间戳 | int | 13位 |
-| status | 订单状态 | int | 目前只有101-已完成 /** 201-未支付、201-服务中、203-已完成、103-cookie验证失败 **/ |
+| orderPrice | 成交价格 | float |   |
+| product |  商品  | Product |  详情见查询商品接口  |
 
 ```
 {
@@ -255,9 +256,14 @@ api/c/lookupOrder
     orderarray: [
               {
                 orderID: 124390903,
-                sName: "微软"
                 timestamp: 1300037372, 
-                status: 201,
+                status: 101,
+                orderPrice: 123, 
+                product: {
+                           pID,
+                           pName, 
+                           ...
+                         } 
               }, 
               ...
             ]

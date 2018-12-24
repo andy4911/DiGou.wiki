@@ -10,6 +10,11 @@ api/c/logup
 | :-----: | :-----: | :----: | :----: | 
 | username | 账户名 | string | 必填 |
 | password | 账户密码 | string | 必填 |
+| address | 地址 | string | 必填 |
+| nickname | 昵称 | string | 必填 |
+| portraitURL | 账户头像 | string | nullable |
+
+
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
@@ -43,30 +48,34 @@ api/c/login
 | userID | 用户id | int | 用户唯一标识 |
 | cookie |  | string | 暂无过期 |
 | nickName | 昵称 | string |  |
+| address | 地址 | string |  |
 | portraitURL | 头像url | string |  |
 
 ```
 {
-  code: 101,
-  data: {
-    userID: 1,
-    nickname: "lalala"
-    portraitURL: "http://ssss.com"
-  }
+    "code": 101,
+    "data": {
+        "address": "",
+        "portraitURL": null,
+        "nickname": "",
+        "userID": 3,
+        "username": "qwer"
+    }
 }
 ```
 
-## 完善个人信息
+## 修改个人信息
 ### api
-api/c/completeUserInfo
+api/c/alterUserInfo
 ### 进度
 已完成
 ### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| userID | 用户ID | int | 必填 |
-| nickname | 昵称 | string | 选填 |
-| portraitURL | 用户头像url | string | 选填 |
+| userID | 用户ID | int | nullable |
+| address | 地址 | int | nullable |
+| nickname | 昵称 | string | nullable |
+| portraitURL | 用户头像url | string | nullable |
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 

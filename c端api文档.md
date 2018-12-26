@@ -230,10 +230,12 @@ api/c/makeOrder
 | :-----: | :-----: | :----: | :----: | 
 | cID | C端用户ID | int | 必填 |
 | pID | 商品ID | int | 必填 |
+| amount | 购买数量 | int | 默认1 |
+
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-商品不存在、105-商品无库存、106-数据库错误 |
+| code | 状态码 | int | 101-成功、102-商品不存在、105-商品库存不足、106-数据库错误 |
 | orderID | 订单ID | int | 订单唯一标识 |
 
 ```
@@ -267,8 +269,9 @@ api/c/lookupOrders
 | orderID | 订单ID | int | |
 |   cID    |  用户ID   |  int   |   |
 |   pID   |  商品ID   |   int   |    |
-| timeStamp | 下单时间时间戳 | int | 13位 |
+| createTime | 下单时间时间戳 | int | 13位 |
 | orderPrice | 成交价格 | float |   |
+| amount | 购买数量 | int |   |
 | product |  商品  | Product |  详情见查询商品接口  |
 
 ```
@@ -280,9 +283,10 @@ api/c/lookupOrders
     orderarray: [
               {
                 orderID: 124390903,
-                timestamp: 1300037372, 
+                createTime: 1300037372, 
                 status: 101,
                 orderPrice: 123, 
+                amount: 23,
                 product: {
                            pID,
                            pName, 

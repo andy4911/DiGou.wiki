@@ -343,7 +343,7 @@ api/c/lookupOrders
 
 ## 收藏
 ### api
-api/c/favourite
+api/c/addFavourite
 ### 进度
 已完成
 ### Param

@@ -406,49 +406,16 @@ api/c/unfavourite
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功  |
 
-## 商家详情
+## 退款
+### api
+api/c/refund
+### 进度
+已完成
 ### Param
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| bID | 商家id | 必填 |
-| pageSize | 页长度 | int | 默认20 |
-| pageIndex | 请求页号 | int | 默认0 |
-
+| orderID | 订单id | int | 必填 |
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-错误、103-cookie验证失败 |
-| pageIndex | 页号 | 当前返回页号 |
-| bName | 商家名 | string |   |
-| portraitURL | 商家图片url | string |  |
-| pArray | 商家商品集合 | array\<Product\> | Product集合 |
-
-```
-{
-  code: 101
-  data: {
-    pageindex: 0,
-    bname: "Apple", 
-    portraitURL: "https://www.adsa.com/picture",
-    pArray: [
-              {
-                pID: 12433,
-                pName: "macBook pro"
-                price: 13000, 
-                bid: 1232,
-                count: 90,
-                portraitURL: "https://www.asda.com/picture"
-              }, 
-              {
-                pID: 3433,
-                pName: "macBook air"
-                price: 12000,    
-                bid: 1232,
-                count: 90,
-                portraitURL: "https://www.asda.com/picture"
-              }, 
-              ...
-            ]
-  }
-}
-```
+| code | 状态码 | int | 101-成功  |

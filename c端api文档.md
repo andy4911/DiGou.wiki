@@ -205,6 +205,21 @@ api/c/lookupCart
 }
 ```
 
+## 取消购物车
+### api
+api/c/removeFromCart
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | C端用户ID | int | 必填 |
+| pID | 商品ID | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功 |
+
 ## 下单
 ### api
 api/c/makeOrder
@@ -232,7 +247,7 @@ api/c/makeOrder
 
 ## 我的订单
 ### api
-api/c/lookupOrder
+api/c/lookupOrders
 ### 开发进度
 已完成
 ### Param
@@ -326,6 +341,70 @@ api/c/lookupOrder
 }
 ```
 
+## 收藏
+### api
+api/c/favourite
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | C端用户ID | int | 必填 |
+| pID | 商品ID | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功  |
+
+## 查看收藏
+### api
+api/c/myFavourite
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | C端用户ID | int | 必填 |
+### Response
+```
+{
+    "code": 101,
+    "data": {
+        "favourites": [
+            {
+                "cID": 0,
+                "pID": 2,
+                "createTime": 0,
+                "product": {
+                    "pID": 2,
+                    "pName": "iphone6",
+                    "sID": 1,
+                    "shopName": "Apple",
+                    "description": "The iPhone is a line of Internet and multimedia-enabled smartphones marketed by Apple. The first iPhone was unveiled by former Apple CEO Steve Jobs on January 9, 2007,[1] and released on June 29, 2007. ",
+                    "num": 322,
+                    "price": 4320,
+                    "portraitURL": "https://gss2.bdstatic.com/9fo3dSag_xI4khGkpoWK1HF6hhy/baike/w%3D268%3Bg%3D0/sign=c55d2bc80d082838680ddb1280a2ce3c/8cb1cb13495409233f76e3a99858d109b2de49ce.jpg"
+                }
+            }
+        ]
+    }
+}
+```
+
+## 取消收藏
+### api
+api/c/unfavourite
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | C端用户ID | int | 必填 |
+| pID | 商品ID | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功  |
 
 ## 商家详情
 ### Param

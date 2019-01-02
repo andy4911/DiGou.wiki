@@ -64,6 +64,37 @@ api/c/login
 }
 ```
 
+## 查看个人信息
+### api
+api/c/myInfo
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | 用户ID | int | 必填 |
+
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功、103-用户名不存在 |
+| address | 地址 | int | nullable |
+| nickname | 昵称 | string | nullable |
+| portraitURL | 用户头像url | string | nullable |
+| username | 电话号（用户名） | string |  |
+
+```
+{
+    "code": 101,
+    "data": {
+        "address": "XiDian University",
+        "portraitURL": null,
+        "nickname": "Pony",
+        "username": "18482938294"
+    }
+}
+```
+
 ## 修改个人信息
 ### api
 api/c/alterUserInfo

@@ -76,6 +76,8 @@ api/c/alterUserInfo
 | address | 地址 | int | nullable |
 | nickname | 昵称 | string | nullable |
 | portraitURL | 用户头像url | string | nullable |
+| tel | 电话号（用户名） | string | nullable |
+
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
@@ -423,3 +425,48 @@ api/c/refund
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
 | code | 状态码 | int | 101-成功  |
+
+## 添加评论
+### api
+api/c/comment
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| orderID | 订单id | int | 必填 |
+| message | 评论 | String | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功  |
+
+## 查看某商品评论
+### api
+api/c/lookupComments
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| pID |  | int | 必填 |
+### Response
+```
+{
+    "code": 101,
+    "data": {
+        "comments": [
+            {
+                "createTime": 1237373737465,
+                "nickname": "hsm",
+                "message": "666"
+            },
+            {
+                "createTime": 0,
+                "nickname": "hsm",
+                "message": "nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice"
+            }
+        ]
+    }
+}
+```

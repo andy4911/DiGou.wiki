@@ -332,6 +332,20 @@ api/c/lookupOrders
 }
 ```
 
+## 确认收货
+### api
+api/c/confirmOrder
+### 开发进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| orderID | 订单ID | int | 必填 |
+
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功 |
 
 ## 查询商家
 ### Param
@@ -496,6 +510,71 @@ api/c/lookupComments
                 "createTime": 0,
                 "nickname": "hsm",
                 "message": "nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice nice"
+            }
+        ]
+    }
+}
+```
+
+
+## 收藏商铺
+### api
+api/c/addFavouriteShop
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | 用户ID | int | 必填 |
+| sID | SellerID | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功  |
+
+## 取消商铺收藏
+### api
+api/c/unfavouriteShop
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | 用户ID | int | 必填 |
+| sID | SellerID | int | 必填 |
+### Response
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| code | 状态码 | int | 101-成功  |
+
+
+## 查看商铺收藏
+### api
+api/c/myFavouriteShop
+### 进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | 用户ID | int | 必填 |
+### Response
+```
+{
+    "code": 101,
+    "data": {
+        "favourites": [
+            {
+                "id": 1,
+                "isPass": 1,
+                "isBlack": 0,
+                "num": 0,
+                "url": "http://5b0988e595225.cdn.sohucs.com/q_70,c_zoom,w_640/images/20180626/846a8ea57d4e45a6a256b89ff8ddba07.jpeg",
+                "telephone": "18392128606",
+                "shopName": "Appleo",
+                "nickname": "Apple",
+                "description": "Apple Inc., (NASDAQ: AAPL) formerly Apple Computer Inc., is an American multinational corporation which designs and manufactures consumer electronics and software products. ",
+                "major": "electronic product",
+                "password": "123456"
             }
         ]
     }

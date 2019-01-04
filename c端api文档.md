@@ -332,6 +332,49 @@ api/c/lookupOrders
 }
 ```
 
+## 查询近期订单
+### api
+api/c/ordersWithin
+### 开发进度
+已完成
+### Param
+| 参数 | 说明 | 类型 | 注 |
+| :-----: | :-----: | :----: | :----: | 
+| cID | c端用户ID | int | 必填 |
+| type | 查询时间限制 | int | 1-最近一年的订单，2-这个月的，3-今天的，4-这周的 |
+### Response
+```
+{
+    "code": 101,
+    "data": {
+        "orderArr": [
+            {
+                "amount": 1,
+                "product": {
+                    "pID": 3,
+                    "pName": "iphoneX",
+                    "sID": 1,
+                    "shopName": "Appleo",
+                    "description": "The iPhone is a line of Internet and multimedia-enabled smartphones marketed by Apple. The first iPhone was unveiled by former Apple CEO Steve Jobs on January 9, 2007,[1] and released on June 29, 2007. ",
+                    "num": 987,
+                    "price": 6700,
+                    "portraitURL": "http://5b0988e595225.cdn.sohucs.com/images/20180212/130724c50ac74274a7dd2e8da4b9dc2b.jpeg",
+                    "createTime": 0,
+                    "isFinish": 0,
+                    "number": 1,
+                    "orderID": 0
+                },
+                "orderID": 100,
+                "createTime": 1546607563093,
+                "pID": 3,
+                "orderPrice": 6700,
+                "cID": 1
+            }
+        ]
+    }
+}
+```
+
 ## 确认收货
 ### api
 api/c/confirmOrder

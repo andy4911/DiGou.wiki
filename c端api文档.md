@@ -107,12 +107,11 @@ api/c/alterUserInfo
 | address | 地址 | int | nullable |
 | nickname | 昵称 | string | nullable |
 | portraitURL | 用户头像url | string | nullable |
-| tel | 电话号（用户名） | string | nullable |
 
 ### Response
 | 参数 | 说明 | 类型 | 注 |
 | :-----: | :-----: | :----: | :----: | 
-| code | 状态码 | int | 101-成功、102-用户不存在、103-用户名重复 |
+| code | 状态码 | int | 101-成功、102-用户不存在 |
 
 ```
 {
